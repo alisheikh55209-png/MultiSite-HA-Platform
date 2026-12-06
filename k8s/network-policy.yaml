@@ -1,4 +1,3 @@
-# Block all traffic in the monitoring namespace by default
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -10,7 +9,6 @@ spec:
     - Ingress
     - Egress
 ---
-# Allow pods inside the namespace to talk to each other
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -30,5 +28,3 @@ spec:
     - ports:
         - port: 53
           protocol: UDP
-        - port: 9100
-          protocol: TCP
