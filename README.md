@@ -48,3 +48,6 @@ See docs/phase-01 to docs/phase-11.
 WireGuard keys, K3s token, VRRP and Grafana passwords live outside the repository (.gitignore).
 
 
+
+## Security
+See [SECURITY.md](SECURITY.md) for the hardening added to this project.

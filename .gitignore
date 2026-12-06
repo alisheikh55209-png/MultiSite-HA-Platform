@@ -12,3 +12,15 @@ secrets/
 # OS / editor
 Thumbs.db
 .vscode/
+
+# Security: never commit secrets
+*.pem
+*.key
+*.tfstate
+*.tfstate.backup
+.terraform/
+*.tfvars
+.env
+vault-pass.txt
+kubeconfig
+*.rar
