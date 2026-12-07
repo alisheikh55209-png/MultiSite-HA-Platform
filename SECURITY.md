@@ -19,3 +19,11 @@
 - Change the default Grafana admin password
 - Store passwords with Ansible Vault
 - Enable TLS on Grafana and the K3s API
+
+## Tested on a single-node K3s (Ubuntu VM)
+- Deployed k8s/webapp.yaml and k8s/monitoring.yaml
+- Webapp :30080, Prometheus :30090, Grafana :30300
+- Grafana admin password comes from a Kubernetes Secret (grafana-admin), never from Git
+- NetworkPolicy test: a pod in another namespace could reach Grafana before the policy and timed out after it
+- ufw firewall active with K3s pod and service networks allowed, fail2ban sshd jail active
+- The original lab pins Prometheus and Grafana to specific hostnames; node selectors were removed in the test cluster only
