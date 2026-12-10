@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MultiSite HA Platform</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f4f8f8;color:#1b2a2f}
+header{background:#0b3c49;color:#fff;padding:28px 40px}
+header h1{margin:0 0 6px}
+header p{margin:0;color:#cfe8e4}
+main{max-width:900px;margin:24px auto;padding:0 20px}
+section{background:#fff;border-radius:10px;padding:18px 24px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+h2{color:#0b3c49;margin-top:0}
+.pod{background:#e6f3f1;border-radius:8px;padding:10px 16px;font-size:18px}
+a{color:#028090;font-weight:bold}
+footer{text-align:center;color:#555;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>MultiSite HA Platform</h1>
+<p>A high-availability project with security added</p>
+</header>
+<main>
+<section>
+<h2>This page was served by</h2>
+<div class="pod">Pod: <b>__POD_NAME__</b></div>
+<p>Refresh the page. With 3 copies running, the pod name can change.</p>
+</section>
+<section>
+<h2>What is this project?</h2>
+<ul>
+<li>Two sites joined by a secure VPN tunnel</li>
+<li>Three servers run the apps using K3s (a small Kubernetes)</li>
+<li>One shared IP moves to another server if one fails</li>
+<li>The website stays online (high availability)</li>
+</ul>
+</section>
+<section>
+<h2>How it works</h2>
+<ul>
+<li>node-exporter measures CPU and memory</li>
+<li>Prometheus collects and saves those numbers</li>
+<li>Grafana draws graphs and asks for a password</li>
+<li>K3s keeps all the apps running</li>
+</ul>
+</section>
+<section>
+<h2>Security I added</h2>
+<ul>
+<li>Firewall (ufw) blocks ports we do not need</li>
+<li>SSH hardening: no root login, keys only</li>
+<li>Fail2ban bans people who keep guessing passwords</li>
+<li>Network policy blocks other parts of the cluster</li>
+<li>Grafana password is kept in a Kubernetes Secret</li>
+<li>.gitignore stops keys and secrets going to GitHub</li>
+</ul>
+</section>
+<section>
+<h2>Monitoring links</h2>
+<ul>
+<li><a id="prom" href="#">Prometheus</a> (check Status, then Targets)</li>
+<li><a id="graf" href="#">Grafana</a> (login needed)</li>
+</ul>
+</section>
+</main>
+<footer>
+Presented by Muhammad Ali Sheikh | Original project by Wisam-Ibrahim<br>
+GitHub: alisheikh55209-png/MultiSite-HA-Platform
+</footer>
+<script>
+var h = location.hostname;
+document.getElementById('prom').href = 'http://' + h + ':30090';
+document.getElementById('graf').href = 'http://' + h + ':30300';
+</script>
+</body>
+</html>

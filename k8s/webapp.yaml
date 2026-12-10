@@ -31,13 +31,20 @@ spec:
                   fieldPath: metadata.name
           command: ["/bin/sh", "-c"]
           args:
-            - 'echo "<h1>MultiSite HA</h1><p>Pod: $POD_NAME</p>" > /usr/share/nginx/html/index.html && exec nginx -g "daemon off;"'
+            - 'sed "s/__POD_NAME__/$POD_NAME/g" /page/index.template.html > /usr/share/nginx/html/index.html && exec nginx -g "daemon off;"'
+          volumeMounts:
+            - name: page
+              mountPath: /page
           resources:
             requests:
               memory: "16Mi"
               cpu: "10m"
             limits:
               memory: "64Mi"
+      volumes:
+        - name: page
+          configMap:
+            name: webapp-page
 ---
 apiVersion: v1
 kind: Service
